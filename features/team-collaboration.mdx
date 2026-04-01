@@ -1,0 +1,73 @@
+---
+title: "Team collaboration"
+description: "Invite team members, manage roles, and work together in real time on a shared project board."
+---
+
+ProManager is designed for teams. Every board is shared, and changes made by any team member — moving tasks, adding comments, creating tasks — appear instantly for everyone.
+
+## Team structure
+
+Each ProManager workspace has exactly one **admin** and any number of **members**:
+
+- **Admin** — the account that registered the team. The admin has full control over tasks and invitations.
+- **Members** — collaborators invited by the admin. Members can view the board, reorder tasks, and add comments.
+
+The admin role is set at signup and cannot be transferred. If a different person needs admin access, they must create a separate team account.
+
+## Inviting a team member
+
+Only the admin can invite new members.
+
+<Steps>
+  <Step title="Click Invite">
+    Click the **Invite** button in the top header bar (visible on all pages once you are logged in).
+  </Step>
+  <Step title="Enter the email address">
+    In the dialog that appears, type the email address of the person you want to add.
+  </Step>
+  <Step title="Send the invitation">
+    Click **Invite**. ProManager calls `inviteMember` on the server, which uses Supabase Auth to send a magic-link email to the address you entered.
+  </Step>
+</Steps>
+
+The invitee receives an email with a magic link. Clicking it creates their ProManager account automatically and adds them to your team — they do not need to sign up separately. Once they accept, their user ID is added to your team's `team_member` list in the database.
+
+## Role-based access
+
+| Action | Admin | Member |
+|---|---|---|
+| View board | Yes | Yes |
+| Reorder tasks (drag and drop) | Yes | Yes |
+| Add comments | Yes | Yes |
+| View members list | Yes | Yes |
+| Create tasks | Yes | No |
+| Delete tasks | Yes | No |
+| Invite members | Yes | No |
+
+<Note>
+  Task creation is restricted to the team admin. If a member tries to submit the task creation form, they see an "Admins only" error and the task is not saved.
+</Note>
+
+## Viewing team members
+
+Navigate to **Members** in the sidebar to see everyone on your team. The members list shows:
+
+- **Name** — the full name from the member's profile
+- **Email** — the email address used to sign in
+- **Role** — the role set in the member's Settings (e.g. `Developer`, `Designer`)
+
+Both the admin and all invited members appear in this list.
+
+<Tip>
+  Make sure you and your teammates set a full name and role in **Settings** before collaborating. The comment author name shown in task details is pulled from your profile. If no name is set, your email address is used as a fallback.
+</Tip>
+
+## Real-time collaboration
+
+ProManager uses Supabase Realtime to keep all team members in sync. When any team member:
+
+- creates a task
+- moves a task to a different column
+- adds, edits, or deletes a comment
+
+…every other team member's board updates automatically — no page refresh required. The board subscribes to `postgres_changes` on the `teams` table and applies updates as they arrive.

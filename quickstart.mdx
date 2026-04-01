@@ -1,80 +1,65 @@
 ---
-title: "Quickstart"
-description: "Start building awesome documentation in minutes"
+title: "Quick start"
+description: "Create your ProManager account and set up your first team board in minutes."
 ---
 
-## Get started in three steps
+<Steps>
+  <Step title="Sign up">
+    Navigate to the ProManager sign-up page at `/signup`.
 
-Get your documentation site running locally and make your first customization.
+    Fill in the following fields:
 
-### Step 1: Set up your local environment
+    - **Team Name** — the name of your team or project (e.g. `Design Squad`)
+    - **Description** — a short summary of what your team works on
+    - **Email** — your work email address
+    - **Password** — choose a strong password
 
-<AccordionGroup>
-  <Accordion icon="copy" title="Clone your docs locally">
-    During the onboarding process, you created a GitHub repository with your docs content if you didn't already have one. You can find a link to this repository in your [dashboard](https://dashboard.mintlify.com).
-    
-    To clone the repository locally so that you can make and preview changes to your docs, follow the [Cloning a repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository) guide in the GitHub docs.
-  </Accordion>
-  <Accordion icon="rectangle-terminal" title="Start the preview server">
-    1. Install the Mintlify CLI: `npm i -g mint`
-    2. Navigate to your docs directory and run: `mint dev`
-    3. Open `http://localhost:3000` to see your docs live!
-    
-    <Tip>Your preview updates automatically as you edit files.</Tip>
-  </Accordion>
-</AccordionGroup>
+    Click **Create Team Account**. ProManager will send a confirmation email to the address you provided. Open that email and click the link to verify your account before signing in.
+  </Step>
 
-### Step 2: Deploy your changes
+  <Step title="Set up your profile">
+    After verifying your email, sign in at `/login` and navigate to **Settings** in the sidebar.
 
-<AccordionGroup>
-  <Accordion icon="github" title="Install our GitHub app">
-    Install the Mintlify GitHub app from your [dashboard](https://dashboard.mintlify.com/settings/organization/github-app).
-    
-    Our GitHub app automatically deploys your changes to your docs site, so you don't need to manage deployments yourself.
-</Accordion>
-<Accordion icon="palette" title="Update your site name and colors">
-    For a first change, let's update the name and colors of your docs site.
+    Enter your **Full Name** and **Role** (for example, `Developer` or `Designer`), then click **Save changes**. Your profile is stored in the `userProfile` table in Supabase and is visible to your team members.
+  </Step>
 
-    1. Open `docs.json` in your editor.
-    2. Change the `"name"` field to your project name.
-    3. Update the `"colors"` to match your brand.
-    4. Save and see your changes instantly at `http://localhost:3000`.
+  <Step title="Create your team">
+    Your team is created automatically when you sign up. The account you registered with becomes the team **admin**.
 
-    <Tip>Try changing the primary color to see an immediate difference!</Tip>
-  </Accordion>
-</AccordionGroup>
+    On your first login, you are taken directly to the dashboard, which loads your team's Kanban board. As admin, you have full control over tasks and member invitations. Members you invite later can view and reorder tasks but cannot create new ones.
 
-### Step 3: Go live
+    <Note>
+      Only the admin account can create tasks and invite new members. If you need someone else to have admin permissions, they must register a separate team account.
+    </Note>
+  </Step>
 
-<Accordion icon="rocket" title="Publish your docs">
-  1. Commit and push your changes.
-  2. Your docs will update and be live in moments!
-</Accordion>
+  <Step title="Add your first task">
+    From the dashboard, click **Add Task** to open the task creation modal.
 
-## Next steps
+    Fill in the following fields:
 
-Now that you have your docs running, explore these key features:
+    - **Title** — a short, descriptive name for the task
+    - **Description** — context or acceptance criteria for the task
+    - **Priority** — select `High`, `Medium`, or `Low`
 
-<CardGroup cols={2}>
+    Click **Add Task** to save. The task appears in the **To Do** column on your board.
 
-<Card title="Write Content" icon="pen-to-square" href="/essentials/markdown">
-  Learn MDX syntax and start writing your documentation.
-</Card>
+    <Note>
+      Task creation is restricted to the team admin. If you are signed in as a team member (not the admin), the form will show an "Admins only" error when you submit.
+    </Note>
 
-<Card title="Customize style" icon="palette" href="/essentials/settings">
-  Make your docs match your brand perfectly.
-</Card>
+    <Tip>
+      Changes to the board sync in real time — as soon as you add or move a task, all team members see the update instantly without refreshing the page.
+    </Tip>
+  </Step>
 
-<Card title="Add code examples" icon="square-code" href="/essentials/code">
-  Include syntax-highlighted code blocks.
-</Card>
+  <Step title="Invite a team member">
+    To collaborate with others, click the **Invite** button in the top header bar.
 
-<Card title="API documentation" icon="code" href="/api-reference/introduction">
-  Auto-generate API docs from OpenAPI specs.
-</Card>
+    In the dialog that appears, enter the email address of the person you want to add, then click **Invite**. ProManager sends a magic-link invitation email. Once the invitee clicks the link, their account is created and they are added to your team automatically.
 
-</CardGroup>
-
-<Note>
-  **Need help?** See our [full documentation](https://mintlify.com/docs) or join our [community](https://mintlify.com/community).
-</Note>
+    <Tip>
+      Invited members receive a magic-link email. They do not need to sign up separately — accepting the invitation creates their account automatically.
+    </Tip>
+  </Step>
+</Steps>

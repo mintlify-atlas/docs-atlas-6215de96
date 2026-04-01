@@ -1,0 +1,147 @@
+---
+title: "Data model"
+description: "Understand how ProManager structures teams, tasks, user profiles, and board columns."
+---
+
+ProManager stores all application data in two Supabase tables. Board columns are defined client-side and are never persisted.
+
+## Database tables
+
+| Table | Description |
+|---|---|
+| `teams` | Stores team metadata, membership, and all tasks as a JSONB array in the `tasks` column. |
+| `userProfile` | Stores display names, email addresses, and role labels for each registered user. |
+
+---
+
+## teamData
+
+Represents a row in the `teams` table. Each team has exactly one admin and stores all of its tasks inline as a JSONB array.
+
+<ResponseField name="id" type="number" required>
+  Unique team identifier. Auto-incremented by Supabase.
+</ResponseField>
+
+<ResponseField name="team_name" type="string" required>
+  Display name for the team, shown in the sidebar and project header.
+</ResponseField>
+
+<ResponseField name="description" type="string" required>
+  Short description of the team's purpose or project.
+</ResponseField>
+
+<ResponseField name="admin_id" type="string" required>
+  The Supabase auth user ID of the team administrator. Used to scope write operations — task updates are applied by matching `admin_id` or membership in `team_member`.
+</ResponseField>
+
+<ResponseField name="created_at" type="Date" required>
+  Timestamp of when the team record was created. Set automatically by Supabase.
+</ResponseField>
+
+<ResponseField name="team_member" type="string[]" required>
+  Array of Supabase auth user IDs for non-admin members. Updated when the admin invites a new member via the invite flow.
+</ResponseField>
+
+<ResponseField name="tasks" type="taskDataObj[]" required>
+  All tasks belonging to this team. Stored as a JSONB array in the `tasks` column. See [taskDataObj](#taskdataobj) below for the shape of each element.
+</ResponseField>
+
+---
+
+## taskDataObj
+
+Stored as elements of the `tasks` JSONB array inside a `teams` row. Each object represents a single task card on the board.
+
+<ResponseField name="task_id" type="number" required>
+  Unique task identifier within the team. Assigned when the task is created.
+</ResponseField>
+
+<ResponseField name="columnId" type="string" required>
+  The board column this task currently belongs to. One of `"todo"`, `"progress"`, or `"completed"`. Updated when a user drags the task to a new column.
+</ResponseField>
+
+<ResponseField name="title" type="string" required>
+  Task title displayed on the task card.
+</ResponseField>
+
+<ResponseField name="description" type="string" required>
+  Full task description, visible when the task card is opened.
+</ResponseField>
+
+<ResponseField name="priority" type="string" required>
+  Task priority level. One of `"High"`, `"Medium"`, or `"Low"`. Used by the board's filter controls.
+</ResponseField>
+
+<ResponseField name="created_at" type="string" required>
+  Creation date stored as a locale date string (e.g., `"4/1/2026"`). Used when filtering tasks by date on the board.
+</ResponseField>
+
+<ResponseField name="comments" type="object[]">
+  Array of comment objects left on the task. Each comment has the following shape:
+
+  <Expandable title="properties">
+    <ResponseField name="id" type="string" required>
+      Unique comment identifier.
+    </ResponseField>
+    <ResponseField name="text" type="string" required>
+      The comment body text.
+    </ResponseField>
+    <ResponseField name="author" type="string" required>
+      Display name of the user who posted the comment.
+    </ResponseField>
+    <ResponseField name="authorId" type="string" required>
+      Supabase auth user ID of the comment author.
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
+<ResponseField name="files" type="string[]">
+  Array of file reference paths or names attached to the task.
+</ResponseField>
+
+---
+
+## userProfileData
+
+Represents a row in the `userProfile` table. Created when a user completes their profile in Settings.
+
+<ResponseField name="userID" type="string" required>
+  Matches the Supabase auth user ID (`auth.users.id`). Used as the primary key to look up profile data.
+</ResponseField>
+
+<ResponseField name="fullName" type="string" required>
+  Display name set by the user in the Settings page.
+</ResponseField>
+
+<ResponseField name="email" type="string" required>
+  Email address from the user's Supabase auth account.
+</ResponseField>
+
+<ResponseField name="role" type="string" required>
+  Free-form role label entered by the user (e.g., `"Developer"`, `"Designer"`).
+</ResponseField>
+
+---
+
+## ColumnDataType
+
+Defines the three fixed board columns used by the drag-and-drop interface. Column definitions are hardcoded client-side in `ProjectContainer.tsx` and are never written to the database.
+
+<ResponseField name="id" type="string | number" required>
+  Column identifier. For the default columns this is always a string: `"todo"`, `"progress"`, or `"completed"`. Matches the `columnId` field on `taskDataObj`.
+</ResponseField>
+
+<ResponseField name="title" type="string" required>
+  Human-readable column name displayed as the column header on the board (e.g., `"To Do"`, `"In Progress"`, `"Completed"`).
+</ResponseField>
+
+---
+
+<CardGroup cols={2}>
+  <Card title="Real-time updates" icon="bolt" href="/reference/realtime">
+    How task changes are broadcast to all connected team members.
+  </Card>
+  <Card title="Environment variables" icon="key" href="/reference/environment-variables">
+    Supabase connection variables required to run ProManager.
+  </Card>
+</CardGroup>

@@ -1,0 +1,101 @@
+---
+title: "Self-hosting"
+description: "Deploy ProManager on your own infrastructure using Next.js and Supabase."
+---
+
+## Prerequisites
+
+Before you begin, make sure you have the following:
+
+- **Node.js 18 or later** — ProManager uses Next.js 14, which requires Node.js 18+
+- **npm** — bundled with Node.js; used to install dependencies and run scripts
+- **A Supabase project** — create a free project at [supabase.com](https://supabase.com)
+
+## Local setup
+
+<Steps>
+  <Step title="Clone the repository">
+    ```bash
+    git clone https://github.com/Lekanjoy/ProManager.git
+    cd ProManager
+    ```
+  </Step>
+
+  <Step title="Install dependencies">
+    <CodeGroup>
+
+    ```bash npm
+    npm install
+    ```
+
+    ```bash yarn
+    yarn install
+    ```
+
+    ```bash pnpm
+    pnpm install
+    ```
+
+    </CodeGroup>
+  </Step>
+
+  <Step title="Set up Supabase">
+    1. Go to [supabase.com](https://supabase.com) and sign in or create an account.
+    2. Click **New project** and fill in a name and database password.
+    3. Once the project is ready, open **Project Settings → API**.
+    4. Copy the **Project URL** and the **anon / public** key — you will need both in the next step.
+
+    <Note>
+      ProManager requires two tables in your Supabase project:
+
+      - **`teams`** — stores team details, the admin user ID, the list of member IDs, and the tasks array.
+      - **`userProfile`** — stores each user's full name, email, and role.
+
+      Create these tables in the Supabase Table Editor or via the SQL editor before running the application for the first time.
+    </Note>
+  </Step>
+
+  <Step title="Configure environment variables">
+    Create a `.env.local` file in the project root and add the following variables:
+
+    ```bash .env.local
+    NEXT_PUBLIC_SUPABASE_URL=your-project-url
+    NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
+    ```
+
+    Replace `your-project-url` with the **Project URL** and `your-anon-key` with the **anon / public** key from your Supabase project settings.
+
+    <Warning>
+      The `inviteMember` server action calls `supabase.auth.admin.inviteUserByEmail`, which requires a **service role key** with admin auth permissions — not the anon key. To enable member invitations in your self-hosted instance, you must configure the Supabase client used in `serverActions/inviteAction.ts` with your service role key. Keep this key server-side only and never expose it to the browser.
+    </Warning>
+  </Step>
+
+  <Step title="Run the development server">
+    <CodeGroup>
+
+    ```bash npm
+    npm run dev
+    ```
+
+    ```bash yarn
+    yarn dev
+    ```
+
+    ```bash pnpm
+    pnpm dev
+    ```
+
+    </CodeGroup>
+
+    Open [http://localhost:3000](http://localhost:3000) in your browser. You should see the ProManager sign-up page.
+  </Step>
+</Steps>
+
+## Available scripts
+
+| Script | Description |
+|---|---|
+| `npm run dev` | Starts the Next.js development server at `http://localhost:3000` with hot reload. |
+| `npm run build` | Compiles the application for production. Output is written to `.next/`. |
+| `npm run start` | Starts the production server. Run `npm run build` first. |
+| `npm test` | Runs the Jest test suite. |

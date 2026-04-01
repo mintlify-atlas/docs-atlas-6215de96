@@ -1,0 +1,57 @@
+---
+title: "Environment variables"
+description: "Configure ProManager's connection to Supabase with the required environment variables."
+---
+
+ProManager reads its Supabase configuration from environment variables at build time and runtime. You must provide these values before starting the development server or deploying to production.
+
+## Setting up environment variables
+
+Create a `.env.local` file in the project root and add your values. Next.js automatically loads this file and excludes it from version control when `.gitignore` includes `.env.local`.
+
+```bash .env.local
+NEXT_PUBLIC_SUPABASE_URL=https://your-project-ref.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key-here
+SUPABASE_SERVICE_ROLE_KEY=your-service-role-key-here
+```
+
+You can find your project URL and API keys in the [Supabase dashboard](https://supabase.com/dashboard) under **Settings → API**.
+
+---
+
+## Required variables
+
+<ParamField path="NEXT_PUBLIC_SUPABASE_URL" type="string" required>
+  The base URL for your Supabase project (e.g., `https://abcdefgh.supabase.co`). Used by the browser client, the server client, and the middleware to connect to Supabase. Found in the Supabase dashboard under **Settings → API → Project URL**.
+</ParamField>
+
+<ParamField path="NEXT_PUBLIC_SUPABASE_ANON_KEY" type="string" required>
+  The anon/public API key for your Supabase project. Used by the browser client (`utils/supabase/client.ts`) and the middleware (`utils/supabase/middleware.ts`) for all client-side and session-refresh requests. Found in the Supabase dashboard under **Settings → API → Project API keys → anon public**.
+</ParamField>
+
+<Note>
+  Variables prefixed with `NEXT_PUBLIC_` are bundled into the browser JavaScript. This is intentional for `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` — the Supabase anon key is safe to expose because row-level security (RLS) policies on your Supabase project control what it can access. Never use the `NEXT_PUBLIC_` prefix for the service role key.
+</Note>
+
+---
+
+## Optional variables
+
+<ParamField path="SUPABASE_SERVICE_ROLE_KEY" type="string">
+  The service role secret key for your Supabase project. Required only when using the member invite feature (`serverActions/inviteAction.ts`), which calls `supabase.auth.admin.inviteUserByEmail()`. This operation requires admin-level auth access and cannot use the anon key. Found in the Supabase dashboard under **Settings → API → Project API keys → service_role secret**.
+</ParamField>
+
+<Warning>
+  The service role key bypasses all row-level security policies and has full read/write access to your database. Never expose it client-side, never prefix it with `NEXT_PUBLIC_`, and never commit it to version control. Use it exclusively in server-side code (Server Actions or Route Handlers).
+</Warning>
+
+---
+
+<CardGroup cols={2}>
+  <Card title="Data model" icon="database" href="/reference/data-model">
+    Supabase table schemas and TypeScript types.
+  </Card>
+  <Card title="Real-time updates" icon="bolt" href="/reference/realtime">
+    How ProManager uses Supabase Realtime channels.
+  </Card>
+</CardGroup>

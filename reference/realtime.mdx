@@ -1,0 +1,71 @@
+---
+title: "Real-time updates"
+description: "How ProManager keeps all team members in sync using Supabase Realtime."
+---
+
+ProManager uses [Supabase Realtime](https://supabase.com/docs/guides/realtime) to push task changes to every connected client without requiring a page refresh.
+
+## How it works
+
+When any team member moves a task on the board, ProManager writes the updated task array back to the `teams` table. Supabase Realtime detects the row change via Postgres logical replication and broadcasts the event over a WebSocket channel. All other connected clients receive the payload and update their local task state immediately.
+
+The subscription is established in `ProjectContainer.tsx` when the board component mounts and is torn down when it unmounts.
+
+## What triggers an update
+
+Dropping a task card onto a new column sets an `isTaskDropped` flag. A `useEffect` watches that flag and, after a **5-second delay**, writes the current task array to the `teams` table for both the team admin and any team member row that matches the current user. The write fires a Postgres change event, which Supabase Realtime delivers to all subscribers.
+
+<Note>
+  The 5-second write delay is intentional. It batches rapid reorders so that dragging a task across multiple columns quickly results in only one database write (and therefore one Realtime event) rather than one per column transition.
+</Note>
+
+## Channel subscription
+
+The following code from `components/projectBoard/ProjectContainer.tsx` (lines 72–89) shows how the Realtime subscription is set up:
+
+```typescript ProjectContainer.tsx
+// Subscribe to all realtime events change in database
+useEffect(() => {
+  const supabase = createClient();
+  const teams = supabase
+    .channel("custom-all-channel")
+    .on(
+      "postgres_changes",
+      { event: "*", schema: "public", table: "teams" },
+      (payload) => {
+        const newTasks = (payload.new as { tasks: taskDataObj[] }).tasks;
+        setTasks(newTasks);
+      }
+    )
+    .subscribe();
+
+  return () => {
+    teams.unsubscribe();
+  };
+}, []);
+```
+
+The channel listens for all Postgres change events (`event: "*"`) on the `teams` table in the `public` schema. When an event fires, the handler reads the updated `tasks` array from `payload.new` and replaces the component's local task state.
+
+## Unsubscribe behavior
+
+The `useEffect` cleanup function calls `teams.unsubscribe()`. This runs when the `ProjectContainer` component unmounts (e.g., when the user navigates away from the board), releasing the WebSocket connection and stopping further updates.
+
+## Event filter reference
+
+| Option | Value | Description |
+|---|---|---|
+| `event` | `"*"` | Listens for `INSERT`, `UPDATE`, and `DELETE` events. |
+| `schema` | `"public"` | The Postgres schema containing the `teams` table. |
+| `table` | `"teams"` | The table being watched. |
+
+---
+
+<CardGroup cols={2}>
+  <Card title="Data model" icon="database" href="/reference/data-model">
+    Structure of the teams, tasks, and user profile types.
+  </Card>
+  <Card title="Environment variables" icon="key" href="/reference/environment-variables">
+    Supabase connection variables required to enable Realtime.
+  </Card>
+</CardGroup>

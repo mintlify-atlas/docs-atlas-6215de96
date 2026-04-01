@@ -1,0 +1,81 @@
+---
+title: "Authentication"
+description: "Sign up, log in, and manage access to your ProManager account."
+---
+
+## Sign up
+
+Creating a ProManager account also creates your team. The person who signs up becomes the team admin.
+
+<Steps>
+  <Step title="Go to the sign-up page">
+    Navigate to `/signup` in your browser.
+  </Step>
+  <Step title="Enter your team details">
+    Fill in a **Team Name** and a short **Description** for your team.
+  </Step>
+  <Step title="Enter your credentials">
+    Provide your **Email** address and choose a **Password**.
+  </Step>
+  <Step title="Submit">
+    Click **Create Team Account**. If email confirmation is enabled, you will see a message prompting you to check your inbox.
+  </Step>
+  <Step title="Confirm your email">
+    Open the confirmation email and click the link. This completes account activation and redirects you to the dashboard.
+  </Step>
+</Steps>
+
+<Note>
+  Depending on your Supabase project settings, email confirmation may be required before you can log in. If you see a "Check your email to continue sign in process" message after submitting, open your inbox and click the confirmation link before proceeding.
+</Note>
+
+---
+
+## Log in
+
+<Steps>
+  <Step title="Go to the login page">
+    Navigate to `/login`.
+  </Step>
+  <Step title="Enter your credentials">
+    Enter the **Email** and **Password** you used at sign-up.
+  </Step>
+  <Step title="Submit">
+    Click **Sign In**. On success, you are redirected to the dashboard.
+  </Step>
+</Steps>
+
+If you enter incorrect credentials, an error message appears below the form.
+
+---
+
+## Forgot your password?
+
+<Steps>
+  <Step title="Open the forgot password page">
+    On the login page, click **Forgot password?** — or navigate directly to `/forgot-password`.
+  </Step>
+  <Step title="Enter your email">
+    Enter the email address associated with your account.
+  </Step>
+  <Step title="Request a recovery link">
+    Click **Reset**. A password recovery email will be sent to that address.
+  </Step>
+  <Step title="Set a new password">
+    Open the recovery email and click the link. You are taken to `/set-password`, where you can enter your new password and confirm it.
+  </Step>
+</Steps>
+
+---
+
+## Session management
+
+ProManager keeps you logged in across page refreshes and browser restarts. You do not need to sign in again every time you visit.
+
+If you try to access a protected route — such as `/dashboard`, `/members`, or `/settings` — while logged out, you are automatically redirected to `/login`.
+
+---
+
+## Logging out
+
+Click your **avatar icon** in the top-right corner of the header. A small dropdown appears showing your email address. Click **Logout** to end your session and return to the login page.

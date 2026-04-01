@@ -1,0 +1,70 @@
+{
+  "projectType": "saas",
+  "projectName": "ProManager",
+  "projectDescription": "A collaborative task management board that lets teams create, organize, and track work across Kanban-style columns with real-time updates.",
+  "theme": "almond",
+  "primaryColor": "#3B82F6",
+  "lightColor": "#EFF6FF",
+  "darkColor": "#1E40AF",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "quickstart",
+              "self-hosting"
+            ]
+          },
+          {
+            "group": "Core Features",
+            "pages": [
+              "features/task-board",
+              "features/task-management",
+              "features/team-collaboration"
+            ]
+          },
+          {
+            "group": "Account & Settings",
+            "pages": [
+              "account/authentication",
+              "account/profile",
+              "account/members"
+            ]
+          },
+          {
+            "group": "Technical Reference",
+            "pages": [
+              "reference/data-model",
+              "reference/realtime",
+              "reference/environment-variables"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Kanban board with To Do, In Progress, and Completed columns",
+    "Drag-and-drop task reordering with dnd-kit",
+    "Real-time task updates via Supabase Realtime",
+    "Task priority levels: High, Medium, Low",
+    "Task comments and file attachments",
+    "Team member invitation via email",
+    "Role-based access (admin vs. member)",
+    "Task filtering by priority and date",
+    "User profile management",
+    "Authentication with Supabase (email/password + magic link)"
+  ],
+  "publicApiSurface": [
+    "inviteMember(email: string, user: string) — serverActions/inviteAction.ts",
+    "teamData type — id, team_name, description, admin_id, team_member[], tasks[]",
+    "taskDataObj type — task_id, columnId, title, description, priority, comments[], files[]",
+    "userProfileData type — userID, fullName, email, role",
+    "ColumnDataType type — id, title",
+    "Supabase tables: teams, userProfile"
+  ]
+}

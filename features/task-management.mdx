@@ -1,0 +1,110 @@
+---
+title: "Task management"
+description: "Create, view, edit, and organize tasks with priorities, comments, and file attachments."
+---
+
+Tasks are the core unit of work in ProManager. Each task has a title, description, priority, creation date, comments, and optional file attachments.
+
+## Creating a task
+
+<Warning>
+  Task creation is restricted to the team admin. If you are signed in as a member, submitting the form returns an "Admins only" error and no task is saved.
+</Warning>
+
+<Steps>
+  <Step title="Open the task modal">
+    From the dashboard, click the **Add Task** button (the `+` icon in the top-right corner of the **To Do** column). The task creation modal appears.
+  </Step>
+  <Step title="Fill in the task details">
+    Complete the following fields:
+
+    - **Title** — a short, descriptive name for the task (required)
+    - **Description** — context, acceptance criteria, or notes (required)
+    - **Priority** — select **High**, **Medium**, or **Low** from the dropdown (required)
+    - **File** — optionally attach a file reference
+  </Step>
+  <Step title="Submit">
+    Click **Add Task**. The new task is saved to the database and appears immediately in the **To Do** column. All team members see it without refreshing the page.
+  </Step>
+</Steps>
+
+All new tasks are always placed in the **To Do** column. Move a task to **In Progress** or **Completed** by dragging it on the board.
+
+## Task priority levels
+
+Priority communicates urgency and is displayed as a color-coded badge on every task card.
+
+| Priority | Badge color | When to use |
+|---|---|---|
+| **High** | Red | Blocking work or time-sensitive |
+| **Medium** | Yellow | Important but not immediately blocking |
+| **Low** | Gray | Nice-to-have or low urgency |
+
+## Viewing task details
+
+Click any task card on the board to open the task details panel. The panel shows:
+
+- Priority badge
+- Full title and description
+- Creation date
+- Comment count and file count
+- All comments in chronological order
+- A comment input field at the bottom
+
+The details panel updates in real time — if another team member adds a comment while the panel is open, it appears automatically.
+
+## Adding comments
+
+Any team member (admin or member) can add a comment to a task.
+
+<Steps>
+  <Step title="Open the task">
+    Click the task card to open the details panel.
+  </Step>
+  <Step title="Write your comment">
+    Click the **Add a comment...** text area at the bottom of the panel and type your message.
+  </Step>
+  <Step title="Send">
+    Click **Send**. The comment is saved to the database and displayed immediately in the panel.
+  </Step>
+</Steps>
+
+Your comments are marked with a green left border so you can identify them at a glance. You can edit or delete your own comments using the actions menu (`...`) on any comment you authored.
+
+## File attachments
+
+When creating a task, you can attach a file reference using the file input in the task creation modal. The file count is shown on the task card and in the task details panel.
+
+## Task fields reference
+
+<ResponseField name="task_id" type="number" required>
+  Unique numeric identifier for the task. Auto-generated at creation time.
+</ResponseField>
+
+<ResponseField name="columnId" type="string" required>
+  The column the task belongs to. One of `"todo"`, `"progress"`, or `"completed"`. Updated automatically when a task is dragged between columns.
+</ResponseField>
+
+<ResponseField name="title" type="string" required>
+  The task name. Displayed in bold on the task card and as the heading in the details panel.
+</ResponseField>
+
+<ResponseField name="description" type="string" required>
+  Full task description. Shown as an excerpt on the card and in full in the details panel.
+</ResponseField>
+
+<ResponseField name="priority" type="string" required>
+  The urgency level: `"High"`, `"Medium"`, or `"Low"`. Determines the badge color on the card.
+</ResponseField>
+
+<ResponseField name="comments" type="array">
+  Array of comment objects. Each comment has an `id` (string), `text` (string), `author` (string display name), and `authorId` (string user ID). Defaults to an empty array.
+</ResponseField>
+
+<ResponseField name="files" type="array">
+  Array of file reference strings attached to the task. Defaults to an empty array if no file is provided at creation.
+</ResponseField>
+
+<ResponseField name="created_at" type="string">
+  Creation date as a locale date string (e.g. `"4/1/2026"`). Used by the date filter on the board.
+</ResponseField>

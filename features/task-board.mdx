@@ -1,0 +1,79 @@
+---
+title: "Task board"
+description: "Navigate the Kanban board, drag tasks between columns, and filter by priority or date."
+---
+
+The task board is the central workspace in ProManager. It displays your team's tasks organized across three columns, and keeps every team member's view in sync automatically.
+
+## Board overview
+
+The board has three fixed columns that represent the lifecycle of a task:
+
+| Column | Description |
+|---|---|
+| **To Do** | New tasks and work not yet started |
+| **In Progress** | Tasks actively being worked on |
+| **Completed** | Finished work |
+
+Each column shows a task count badge next to its title. The **To Do** column also contains the **Add Task** button (visible to admins).
+
+<Note>
+  Only the team admin can create new tasks from the board. Members can view, reorder, and comment on tasks.
+</Note>
+
+## Drag and drop
+
+You can reorder tasks within a column or move them to a different column by dragging.
+
+<Steps>
+  <Step title="Grab a task">
+    Click and hold the grip handle (or long-press on mobile) on any task card. The card becomes semi-transparent to indicate it is being dragged.
+  </Step>
+  <Step title="Move the card">
+    Drag the card to another position within the same column to reorder, or drag it into a different column to change its status.
+  </Step>
+  <Step title="Drop the card">
+    Release the card. It snaps into its new position immediately.
+  </Step>
+</Steps>
+
+Drag and drop works on both desktop (pointer) and mobile (touch). On touch devices, a 300 ms press delay distinguishes a drag from a scroll gesture.
+
+After you drop a card, ProManager waits 5 seconds and then writes the updated task order to the database. All team members see the new order reflected on their boards via Supabase Realtime.
+
+<Tip>
+  Changes made by any team member — task moves, new tasks, new comments — appear on your board in real time without a page refresh.
+</Tip>
+
+## Filtering tasks
+
+The board header provides two filter controls to narrow down which tasks are shown.
+
+<Tabs>
+  <Tab title="Filter by priority">
+    Click the priority dropdown and select **High**, **Medium**, or **Low**. The board updates immediately to show only tasks matching the selected priority level.
+  </Tab>
+  <Tab title="Filter by date">
+    Click the calendar icon to open the date picker. Select a date to show only tasks created on that day.
+  </Tab>
+  <Tab title="Combined filter">
+    Both filters can be active at the same time. When a priority and a date are both selected, the board shows only tasks that match **both** conditions — that priority level **and** that creation date.
+  </Tab>
+</Tabs>
+
+To clear all active filters, click the **Reset** button that appears in the header whenever at least one filter is active. This restores the full task list and clears both the priority selection and the date.
+
+## Task cards
+
+Each card on the board shows a summary of the task:
+
+- **Priority badge** — color-coded label in the top-left corner:
+  - Red — High
+  - Yellow — Medium
+  - Gray — Low
+- **Title** — the task name in bold
+- **Description** — a short excerpt of the task description
+- **Comment count** — number of comments on the task
+- **File count** — number of file attachments
+
+Clicking anywhere on a task card (below the drag handle) opens the task details modal, where you can read the full description, view comments, and add your own.
